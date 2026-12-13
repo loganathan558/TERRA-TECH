@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TerraTech – Smart Land Governance</title>
+
+  <!-- Bootstrap 5.3 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Minimal Custom CSS -->
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body class="bg-body-tertiary">
+
+  <!-- ==================== LOGIN / REGISTER VIEW ==================== -->
+  <div id="loginView" class="container-fluid p-0 d-none">
+    <div class="row g-0 min-vh-100">
+      <!-- Left Branding Column -->
+      <div class="col-md-6 d-none d-md-flex flex-column justify-content-between p-5 text-white login-hero">
+        <svg class="position-absolute top-0 start-0 w-100 h-100 opacity-25" preserveAspectRatio="none">
+          <defs>
+            <pattern id="gridPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#ffffff" stroke-width="0.6" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#gridPattern)" />
+          <polygon points="80,300 260,240 330,380 150,430" fill="#c9a227" opacity="0.4" />
+          <polygon points="330,380 500,330 540,470 380,520" fill="#ffffff" opacity="0.25" />
+          <polygon points="150,430 380,520 300,640 90,590" fill="#10b981" opacity="0.5" />
+        </svg>
+
+        <div class="position-relative d-flex align-items-center gap-2 fs-3 fw-bold">
+          <i class="bi bi-globe2 text-gold"></i>
+          <span>Terra<span class="text-gold">Tech</span></span>
+        </div>
+
+        <div class="position-relative">
+          <h1 class="display-6 fw-bold mb-3">Smart Land Governance &amp; Geospatial Information Platform</h1>
+          <p class="opacity-75 mb-0">SIH26019 – prototype with demonstration data. Not connected to any government system.</p>
+        </div>
+      </div>
+
+      <!-- Right Auth Form Column -->
+      <div class="col-md-6 d-flex align-items-center justify-content-center p-4">
+        <div class="card shadow-sm border-0 rounded-4 p-4 w-100" style="max-width: 390px;">
+          <h4 id="authTitle" class="fw-bold mb-3">Sign in</h4>
+
+          <form id="authForm" novalidate>
+            <div id="nameGroup" class="mb-3 d-none">
+              <label class="form-label small text-body-secondary">Full name</label>
+              <input id="authName" type="text" class="form-control" placeholder="Your full name" />
+              <div id="errName" class="text-danger small mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small text-body-secondary">Email</label>
+              <input id="authEmail" type="email" class="form-control" value="demo@terratech.in" placeholder="you@example.com" />
+              <div id="errEmail" class="text-danger small mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small text-body-secondary">Password</label>
+              <div class="input-group">
+                <input id="authPassword" type="password" class="form-control" value="Demo@123" />
+                <button id="togglePwdBtn" type="button" class="btn btn-outline-secondary" aria-label="Toggle password">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <div id="errPassword" class="text-danger small mt-1"></div>
+            </div>
+
+            <div id="loginExtras" class="d-flex justify-content-between align-items-center small mb-3">
+              <label class="form-check-label d-flex align-items-center gap-1">
+                <input type="checkbox" class="form-check-input mt-0" checked /> Remember me
+              </label>
+              <button id="forgotBtn" type="button" class="btn btn-link btn-sm p-0 text-success text-decoration-none">Forgot password?</button>
+            </div>
+
+            <div id="authFormMsg" class="small mb-2"></div>
+
+            <button id="authSubmitBtn" type="submit" class="btn btn-success w-100 mb-2">Login</button>
+            <button id="authSwitchBtn" type="button" class="btn btn-link btn-sm w-100 text-success text-decoration-none mb-3">
+              New here? Create account
+            </button>
+
+            <div class="bg-gold-soft rounded-3 p-2 small">
+              Demo login: <strong>demo@terratech.in</strong> / <strong>Demo@123</strong><br />
+              <span class="text-body-secondary">Demo auth only: credentials live in browser localStorage. Real systems need server-side auth.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="appShell" class="d-flex app-shell d-none">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar bg-forest text-white d-flex flex-column flex-shrink-0">
+      <div class="d-flex align-items-center gap-2 px-3 border-bottom border-white border-opacity-10" style="height: 56px;">
+        <i class="bi bi-globe2 text-gold fs-5"></i>
+        <span class="brand-text fw-bold fs-5">Terra<span class="text-gold">Tech</span></span>
+      </div>
+
+      <nav id="sidebarNav" class="nav flex-column gap-1 p-2 flex-grow-1 overflow-auto">
+        <a class="nav-link d-flex align-items-center gap-2" href="#dashboard" data-page="dashboard"><i class="bi bi-grid-1x2"></i><span class="nav-label">Dashboard</span></a>
+        <a class="nav-link d-flex align-items-center gap-2" href="#explorer" data-page="explorer"><i class="bi bi-map"></i><span class="nav-label">Land Explorer</span></a>
+        <a class="nav-link d-flex align-items-center gap-2" href="#records" data-page="records"><i class="bi bi-file-earmark-text"></i><span class="nav-label">Land Records</span></a>
+        <a class="nav-link d-flex align-items-center gap-2" href="#verification" data-page="verification"><i class="bi bi-shield-check"></i><span class="nav-label">Land Verification</span></a>
+        <a class="nav-link d-flex align-items-center gap-2" href="#analytics" data-page="analytics"><i class="bi bi-bar-chart-line"></i><span class="nav-label">GIS Analytics</span></a>
+        <a class="nav-link d-flex align-items-center gap-2" href="#documents" data-page="documents"><i class="bi bi-folder2-open"></i><span class="nav-label">Document Management</span></a>
+        <a class="nav-link d-flex align-items-center gap-2" href="#reports" data-page="reports"><i class="bi bi-clipboard-data"></i><span class="nav-label">Reports</span></a>
+        <a class="nav-link d-flex align-items-center gap-2" href="#notifications" data-page="notifications"><i class="bi bi-bell"></i><span class="nav-label">Notifications</span></a>
+        <a class="nav-link d-flex align-items-center gap-2" href="#profile" data-page="profile"><i class="bi bi-person"></i><span class="nav-label">User Profile</span></a>
+        <a class="nav-link d-flex align-items-center gap-2" href="#settings" data-page="settings"><i class="bi bi-gear"></i><span class="nav-label">Settings</span></a>
+
+        <button id="sidebarLogoutBtn" class="nav-link btn text-start d-flex align-items-center gap-2 mt-2" style="color: #fca5a5;">
+          <i class="bi bi-box-arrow-right"></i><span class="nav-label">Logout</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="flex-grow-1 d-flex flex-column min-w-0">
+      <!-- Top Header -->
+      <header class="bg-body border-bottom d-flex align-items-center gap-3 px-3" style="height: 56px;">
+        <button id="sidebarToggleBtn" class="btn btn-sm btn-outline-secondary" aria-label="Toggle sidebar">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <strong class="d-none d-sm-inline text-success">TerraTech</strong>
+
+        <form id="globalSearchForm" class="flex-grow-1" style="max-width: 420px;">
+          <div class="input-group input-group-sm">
+            <span class="input-group-text bg-body-tertiary"><i class="bi bi-search"></i></span>
+            <input id="globalSearchInput" type="search" class="form-control" placeholder="Search records, survey no., village…" />
+          </div>
+        </form>
+
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <a href="#notifications" class="btn btn-sm btn-outline-secondary position-relative" aria-label="Notifications">
+            <i class="bi bi-bell"></i>
+            <span id="unreadBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+          </a>
+
+          <button id="themeToggleBtn" class="btn btn-sm btn-outline-secondary" aria-label="Toggle theme">
+            <i id="themeIcon" class="bi bi-moon"></i>
+          </button>
+
+          <div class="dropdown">
+            <button id="userAvatarBtn" class="btn btn-success btn-sm rounded-circle fw-bold" style="width: 34px; height: 34px;" data-bs-toggle="dropdown" aria-expanded="false">
+              D
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li><a class="dropdown-item" href="#profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="#settings"><i class="bi bi-gear me-2"></i>Settings</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><button id="menuLogoutBtn" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i>Logout</button></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Page Content -->
+      <main id="pageContent" class="flex-grow-1 overflow-auto p-3 p-md-4"></main>
+    </div>
+  </div>
+
+  <!-- ==================== REUSABLE BOOTSTRAP MODAL ==================== -->
+  <div class="modal" id="appModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content rounded-4 bg-body">
+        <div class="modal-header">
+          <h5 id="appModalTitle" class="modal-title fw-semibold">Modal</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div id="appModalBody" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vendor Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

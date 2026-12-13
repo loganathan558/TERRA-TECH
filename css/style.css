@@ -1,0 +1,175 @@
+/* Minimal custom styles on top of Bootstrap 5.3 */
+:root {
+  --tt-forest: #0b3d2e;
+  --tt-emerald: #10b981;
+  --tt-gold: #c9a227;
+  --tt-navy: #0f1b33;
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* Brand helpers */
+.bg-forest { background-color: var(--tt-forest) !important; }
+.text-gold { color: var(--tt-gold) !important; }
+.bg-gold-soft { background-color: rgba(201, 162, 39, 0.16); }
+
+/* Login hero panel */
+.login-hero {
+  background: linear-gradient(135deg, var(--tt-forest), var(--tt-emerald) 140%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* App Shell layout */
+.min-w-0 {
+  min-width: 0;
+}
+
+.app-shell {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 245px;
+  transition: width 0.2s ease, transform 0.2s ease;
+  z-index: 1045;
+}
+
+.sidebar.collapsed {
+  width: 68px;
+}
+
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .brand-text {
+  display: none;
+}
+
+.sidebar .nav-link {
+  color: #d1fae5;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  white-space: nowrap;
+}
+
+.sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.sidebar .nav-link.active {
+  background-color: var(--tt-navy);
+  color: var(--tt-gold);
+  font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+  }
+  .sidebar.collapsed {
+    width: 245px;
+    transform: translateX(-100%);
+  }
+}
+
+/* Pure Front-end SVG Map Representation */
+.pure-map {
+  border-radius: 0.75rem;
+  user-select: none;
+  cursor: grab;
+}
+.pure-map.grabbing { cursor: grabbing; }
+.pure-map-mini { height: 270px; cursor: default; }
+.pure-map-full { height: calc(100vh - 175px); min-height: 400px; }
+
+.map-grid-line { stroke: rgba(15, 27, 51, 0.12); stroke-width: 0.8; stroke-dasharray: 4 4; }
+.map-grid-label { font-size: 10px; fill: #64748b; font-weight: 500; }
+.map-sea-bg { fill: #dbeafe; }
+.map-land-poly { fill: #f1f5f9; }
+.map-state-border { fill: none; stroke: #334155; stroke-width: 2; pointer-events: none; }
+
+/* District boundaries & zone tints */
+.map-district-poly {
+  fill: #f8fafc;
+  stroke: #94a3b8;
+  stroke-width: 0.9;
+  stroke-dasharray: 3 2;
+  cursor: pointer;
+  transition: fill-opacity 0.15s ease;
+}
+.map-district-poly.zone-north { fill: #eef2ff; }
+.map-district-poly.zone-west { fill: #ecfdf5; }
+.map-district-poly.zone-central { fill: #fefce8; }
+.map-district-poly.zone-delta { fill: #ecfeff; }
+.map-district-poly.zone-south { fill: #fff7ed; }
+.map-district-poly:hover { fill: #bbf7d0 !important; }
+.map-district-poly.active-dist { fill: #a7f3d0 !important; stroke: #059669; stroke-width: 1.8; stroke-dasharray: none; }
+
+.map-hq-dot { fill: #475569; pointer-events: none; }
+.map-district-label {
+  font-size: 8.5px;
+  fill: #334155;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.88);
+  stroke-width: 2.2px;
+  cursor: pointer;
+}
+
+/* Rivers, roads & hills */
+.map-river-path { fill: none; stroke: #38bdf8; stroke-width: 2; stroke-linecap: round; opacity: 0.85; pointer-events: none; }
+.map-river-label { font-size: 7.5px; fill: #0284c7; font-style: italic; font-weight: 600; pointer-events: none; }
+.map-road-path { fill: none; stroke: #f59e0b; stroke-width: 1.25; stroke-dasharray: 5 3; opacity: 0.78; pointer-events: none; }
+.map-road-label { font-size: 7px; fill: #b45309; font-weight: 700; paint-order: stroke; stroke: #ffffff; stroke-width: 2px; pointer-events: none; }
+.map-topo-contours ellipse { fill: none; stroke: #b45309; stroke-width: 0.85; opacity: 0.2; pointer-events: none; }
+.map-hill-label { font-size: 7.5px; fill: #92400e; font-style: italic; opacity: 0.8; pointer-events: none; }
+.map-sea-label { font-size: 12px; fill: #3b82f6; letter-spacing: 3px; font-weight: 600; opacity: 0.6; pointer-events: none; }
+
+/* Layer visibility toggles */
+.pure-map.hide-districts .map-districts-layer,
+.pure-map.hide-districts .map-district-labels-layer { display: none; }
+.pure-map.hide-infra .map-infra-layer { display: none; }
+
+/* Satellite layer style */
+.pure-map.layer-satellite .map-sea-bg { fill: #0c2340; }
+.pure-map.layer-satellite .map-land-poly { fill: #1b3a2b; }
+.pure-map.layer-satellite .map-state-border { stroke: #6ee7b7; }
+.pure-map.layer-satellite .map-district-poly { fill: #1e3f2f; stroke: rgba(167, 243, 208, 0.35); }
+.pure-map.layer-satellite .map-district-poly.zone-west { fill: #193b2d; }
+.pure-map.layer-satellite .map-district-poly.zone-delta { fill: #173a3c; }
+.pure-map.layer-satellite .map-district-poly:hover { fill: #065f46 !important; }
+.pure-map.layer-satellite .map-district-poly.active-dist { fill: #047857 !important; stroke: #34d399; }
+.pure-map.layer-satellite .map-hq-dot { fill: #cbd5e1; }
+.pure-map.layer-satellite .map-district-label { fill: #f8fafc; stroke: #0f172a; }
+.pure-map.layer-satellite .map-grid-line { stroke: rgba(255, 255, 255, 0.14); }
+.pure-map.layer-satellite .map-grid-label { fill: #cbd5e1; }
+.pure-map.layer-satellite .map-road-label { fill: #fde68a; stroke: #0f172a; }
+.pure-map.layer-satellite .map-river-label { fill: #7dd3fc; }
+.pure-map.layer-satellite .map-hill-label { fill: #fcd34d; }
+.pure-map.layer-satellite .map-sea-label { fill: #60a5fa; }
+
+/* Topographic layer style */
+.pure-map.layer-topo .map-sea-bg { fill: #cfe8f3; }
+.pure-map.layer-topo .map-land-poly { fill: #f5f0e1; }
+.pure-map.layer-topo .map-state-border { stroke: #78350f; }
+.pure-map.layer-topo .map-district-poly { fill: #f7f1e3; stroke: #a16207; stroke-opacity: 0.45; }
+.pure-map.layer-topo .map-district-poly:hover { fill: #fde68a !important; }
+.pure-map.layer-topo .map-topo-contours ellipse { opacity: 0.5; }
+
+/* Parcel hover & focus */
+.map-parcel { cursor: pointer; }
+.map-parcel:hover rect, .map-parcel.focused rect { fill-opacity: 0.72; }
+.map-parcel:hover circle, .map-parcel.focused circle { r: 7; }
+
+/* Print optimization for Reports */
+@media print {
+  .sidebar, header, .no-print { display: none !important; }
+  .app-shell { height: auto; overflow: visible; }
+  main { overflow: visible !important; padding: 0 !important; }
+}
